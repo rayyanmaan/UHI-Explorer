@@ -37,22 +37,17 @@ class Settings(BaseSettings):
     )
     
     # Security
-    SECRET_KEY: str = os.getenv(
-        "SECRET_KEY",
-        "09d25e094faa6ca2556c818166b7a9563b93f7099f6f0f4caa6cf63b88e8d3e7"
-    )
+    # No default: a real value must come from the environment. Shipping a
+    # literal fallback here is how example keys end up signing production tokens.
+    SECRET_KEY: str = os.getenv("SECRET_KEY", "")
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     
     # Google Earth Engine Configuration
-    GEE_SERVICE_ACCOUNT: str = os.getenv(
-        "GEE_SERVICE_ACCOUNT",
-        "maan@uni.minerva.edu"
-    )
-    GEE_PROJECT_ID: str = os.getenv(
-        "GEE_PROJECT_ID",
-        "MOD11A2"
-    )
+    # Earth Engine service account, e.g. uhi-explorer@<project>.iam.gserviceaccount.com
+    GEE_SERVICE_ACCOUNT: str = os.getenv("GEE_SERVICE_ACCOUNT", "")
+    # Google Cloud project registered for Earth Engine access.
+    GEE_PROJECT_ID: str = os.getenv("GEE_PROJECT_ID", "")
     GEE_PRIVATE_KEY_PATH: str = os.getenv(
         "GEE_PRIVATE_KEY_PATH",
         ""

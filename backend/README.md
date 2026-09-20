@@ -22,7 +22,7 @@ earthengine authenticate
 
 4. Create `.env` file with your configuration:
 ```env
-GEE_SERVICE_ACCOUNT=maan@uni.minerva.edu
+GEE_SERVICE_ACCOUNT=uhi-explorer@your-gcp-project.iam.gserviceaccount.com
 GEE_PROJECT_ID=MOD11A2
 DATABASE_URL=postgresql://user:pass@localhost:5432/uhi_db
 REDIS_URL=redis://localhost:6379
